@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "id": "io.github.mhollar.hello-world",
+  "name": "Hello World",
+  "publisher": "Hello World test",
+  "about": "Says hello, and counts how often it did. For trying out how apps are installed.",
+  "needs": {"oli": "v1"},
+  "access": [],
+  "signing_in": {"page": {"port": 8000}},
+  "storage": {"files": "10 MB"},
+  "limits": {"memory": "64 MB", "processors": 0.25}
+}
