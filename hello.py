@@ -3,6 +3,7 @@
 import os
 import signal
 import sys
+from datetime import datetime
 from html import escape
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
@@ -19,7 +20,7 @@ PAGE = """<!doctype html>
   body {{ display: grid; place-content: center; min-height: 100vh; margin: 0 1.5rem }}
   h1 {{ font-size: clamp(2.5rem, 10vw, 5rem); line-height: 1.1; margin: 0 }}
 </style>
-<h1>Hello, world!</h1>
+<h1>{greeting}, world!</h1>
 <p>Said {count} times by version {version}.</p>
 </html>
 """
@@ -34,8 +35,14 @@ def count_visit(file: Path) -> int:
     return count
 
 
-def write_page(count: int, version: str) -> str:
-    return PAGE.format(count=count, version=escape(version))
+def greet(hour: int) -> str:
+    if 5 <= hour < 12:
+        return "Good morning"
+    return "Good afternoon" if 12 <= hour < 18 else "Good evening"
+
+
+def write_page(greeting: str, count: int, version: str) -> str:
+    return PAGE.format(greeting=greeting, count=count, version=escape(version))
 
 
 class Hello(BaseHTTPRequestHandler):
@@ -43,7 +50,7 @@ class Hello(BaseHTTPRequestHandler):
         if self.path != "/":
             self.send_error(404)
             return
-        content = write_page(count_visit(COUNT), VERSION).encode()
+        content = write_page(greet(datetime.now().hour), count_visit(COUNT), VERSION).encode()
         self.send_response(200)
         self.send_header("Content-Type", "text/html; charset=utf-8")
         self.send_header("Content-Length", str(len(content)))
